@@ -83,7 +83,6 @@ router.post('/login', (req, res) => {
 // POST /api/auth/logout
 router.post('/logout', (req, res) => {
   req.session.destroy(() => {
-    res.clearCookie('am.sid');
     return res.json({ message: 'Signed out successfully.' });
   });
 });

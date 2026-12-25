@@ -53,6 +53,27 @@ npm run build:css
 
 ---
 
+## Deploying to Vercel
+
+This project includes [vercel.json](vercel.json), a serverless entrypoint (`api/index.js`), automatic `/tmp/am.sqlite` fallback when `VERCEL` is set, bundled `sql-wasm.wasm`, and stateless HMAC-SHA256 signed HttpOnly cookie sessions (`server/session.js`).
+
+1. Push your repo to GitHub:
+   ```bash
+   git branch -M main
+   git remote add origin https://github.com/<your-username>/<repo-name>.git
+   git push -u origin main
+   ```
+2. Go to [vercel.com/new](https://vercel.com/new) and import your repository.
+3. Add **Environment Variables** in Vercel Project Settings:
+   - `NODE_ENV` = `production`
+   - `SESSION_SECRET` = *(a long random string so all serverless instances verify the same login cookies)*
+   - *(Optional)* `SITE_URL` = `https://your-project.vercel.app` (for canonical URLs and `sitemap.xml`)
+4. Click **Deploy**.
+
+> **Important Note on Vercel Data Persistence:** Vercel serverless functions use an ephemeral `/tmp` filesystem, so newly created orders/users/items work for the active warm instance and reset on cold starts/redeploys. For permanent production data on Vercel, migrate SQLite to a hosted DB (e.g., **Turso/LibSQL**, **Neon Postgres**, or **Supabase**) — or deploy to **Render** below with a Persistent Disk.
+
+---
+
 ## Deploying to Render
 
 This repository includes a ready-to-use `render.yaml` Blueprint.

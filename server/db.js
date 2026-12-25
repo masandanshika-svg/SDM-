@@ -2,11 +2,14 @@ const fs = require('fs');
 const path = require('path');
 const initSqlJs = require('sql.js');
 
-const DEFAULT_DB_PATH = path.join(__dirname, '..', 'data', 'am.sqlite');
+const DEFAULT_DB_PATH = process.env.VERCEL
+  ? path.join('/tmp', 'am.sqlite')
+  : path.join(__dirname, '..', 'data', 'am.sqlite');
 const DB_PATH = process.env.DB_PATH ? path.resolve(process.env.DB_PATH) : DEFAULT_DB_PATH;
 
 let SQL = null;
 let dbInstance = null;
+let initPromise = null;
 
 function ensureDir(filePath) {
   const dir = path.dirname(filePath);
@@ -151,19 +154,31 @@ function createSchema(db) {
 
 async function initDB() {
   if (dbInstance) return dbInstance;
-  if (!SQL) {
-    SQL = await initSqlJs();
-  }
-  ensureDir(DB_PATH);
-  if (fs.existsSync(DB_PATH)) {
-    const fileBuffer = fs.readFileSync(DB_PATH);
-    dbInstance = new SQL.Database(fileBuffer);
-  } else {
-    dbInstance = new SQL.Database();
-  }
-  createSchema(dbInstance);
-  persist();
-  return dbInstance;
+  if (initPromise) return initPromise;
+
+  initPromise = (async () => {
+    if (!SQL) {
+      const sqlDistDir = path.dirname(require.resolve('sql.js'));
+      SQL = await initSqlJs({
+        locateFile: (file) => path.join(sqlDistDir, file),
+      });
+    }
+    ensureDir(DB_PATH);
+    if (fs.existsSync(DB_PATH)) {
+      const fileBuffer = fs.readFileSync(DB_PATH);
+      dbInstance = new SQL.Database(fileBuffer);
+    } else {
+      dbInstance = new SQL.Database();
+    }
+    createSchema(dbInstance);
+    persist();
+    return dbInstance;
+  })().catch((err) => {
+    initPromise = null;
+    throw err;
+  });
+
+  return initPromise;
 }
 
 function getDB() {

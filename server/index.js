@@ -1,13 +1,12 @@
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
 const express = require('express');
-const session = require('express-session');
 const helmet = require('helmet');
 const compression = require('compression');
 
 const { initDB, all, get } = require('./db');
 const { seedDatabase } = require('./seed');
+const { sessionMiddleware } = require('./session');
 const authRoutes = require('./routes/auth');
 const menuRoutes = require('./routes/menu');
 const { router: ordersRoutes } = require('./routes/orders');
@@ -16,7 +15,6 @@ const adminRoutes = require('./routes/admin');
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
-const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
 function getBaseUrl(req) {
   if (process.env.SITE_URL) return process.env.SITE_URL.replace(/\/+$/, '');
@@ -37,7 +35,7 @@ function escapeXml(str) {
   return escapeHtml(str);
 }
 
-async function startServer() {
+async function createApp() {
   await initDB();
   seedDatabase();
 
@@ -64,20 +62,8 @@ async function startServer() {
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: true }));
 
-  app.use(
-    session({
-      name: 'am.sid',
-      secret: SESSION_SECRET,
-      resave: false,
-      saveUninitialized: false,
-      cookie: {
-        httpOnly: true,
-        sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production' && Boolean(process.env.RENDER),
-        maxAge: 1000 * 60 * 60 * 24 * 7, // 7 days
-      },
-    })
-  );
+  // Stateless HMAC-SHA256 signed HttpOnly cookie sessions (works on Vercel, Render & Local)
+  app.use(sessionMiddleware);
 
   // Health check for Render
   app.get('/api/health', (req, res) => {
@@ -362,13 +348,21 @@ ${urls
     return res.status(500).send('Something went wrong. Please try again.');
   });
 
-  app.listen(PORT, HOST, () => {
-    console.log(`AM Online Food Ordering server running at http://localhost:${PORT}`);
-    console.log(`Admin default login -> email: admin@gmail.com | password: Admin@123`);
-  });
+  return app;
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+if (require.main === module) {
+  createApp()
+    .then((app) => {
+      app.listen(PORT, HOST, () => {
+        console.log(`AM Online Food Ordering server running at http://localhost:${PORT}`);
+        console.log(`Admin default login -> email: admin@gmail.com | password: Admin@123`);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to start server:', err);
+      process.exit(1);
+    });
+}
+
+module.exports = { createApp };
