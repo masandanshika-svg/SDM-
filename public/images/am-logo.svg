@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 48" fill="none" role="img" aria-label="AM Online Food Ordering Logo">
+  <defs>
+    <linearGradient id="amGrad" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#DC2626"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="44" height="44" rx="13" fill="url(#amGrad)"/>
+  <path d="M12.5 32.5L18.7 15.5H21.7L24.5 24.4L27.3 15.5H30.3L36.5 32.5H32.6L28.7 21.1L25.8 30H23.2L20.3 21.1L16.4 32.5H12.5Z" fill="#FFFFFF"/>
+  <circle cx="24.5" cy="11.2" r="2.2" fill="#FEF3C7"/>
+  <text x="56" y="28" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="22" letter-spacing="-0.03em" fill="#18181B">AM</text>
+  <text x="57" y="40" font-family="'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif" font-weight="600" font-size="9" letter-spacing="0.16em" fill="#EA580C">ARTISAN MEALS</text>
+</svg>

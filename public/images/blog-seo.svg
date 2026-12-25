@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" fill="none">
+  <defs>
+    <linearGradient id="bgSeo" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF7"/>
+      <stop offset="50%" stop-color="#FFF4E6"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+    <linearGradient id="orangeCard" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F97316"/>
+      <stop offset="100%" stop-color="#EA580C"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#0F766E"/>
+    </linearGradient>
+    <filter id="shadowSoft" x="-15%" y="-15%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="24" flood-color="#1E293B" flood-opacity="0.10"/>
+    </filter>
+    <filter id="shadowMini" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#EA580C" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#bgSeo)"/>
+  <!-- Ambient soft circles -->
+  <circle cx="1060" cy="140" r="240" fill="#FED7AA" opacity="0.35"/>
+  <circle cx="190" cy="610" r="210" fill="#CCFBF1" opacity="0.45"/>
+  <g opacity="0.14" stroke="#94A3B8" stroke-width="1">
+    <path d="M0 120H1280M0 240H1280M0 360H1280M0 480H1280M0 600H1280"/>
+    <path d="M160 0V720M320 0V720M480 0V720M640 0V720M800 0V720M960 0V720M1120 0V720"/>
+  </g>
+
+  <!-- Main Browser Window -->
+  <g filter="url(#shadowSoft)">
+    <rect x="210" y="130" width="700" height="460" rx="28" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+    <rect x="210" y="130" width="700" height="58" rx="28" fill="#F8FAFC"/>
+    <rect x="210" y="160" width="700" height="28" fill="#F8FAFC"/>
+    <circle cx="252" cy="159" r="7" fill="#FB7185"/>
+    <circle cx="276" cy="159" r="7" fill="#FBBF24"/>
+    <circle cx="300" cy="159" r="7" fill="#34D399"/>
+    <rect x="336" y="146" width="420" height="26" rx="13" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <circle cx="356" cy="159" r="5" fill="#10B981"/>
+    <rect x="372" y="155" width="180" height="8" rx="4" fill="#CBD5E1"/>
+
+    <!-- Search Ranking Chart inside Browser -->
+    <rect x="256" y="220" width="400" height="210" rx="20" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <rect x="284" y="248" width="150" height="12" rx="6" fill="#1E293B"/>
+    <rect x="284" y="268" width="96" height="8" rx="4" fill="#94A3B8"/>
+    <!-- Grid lines -->
+    <path d="M284 316H628M284 352H628M284 388H628" stroke="#E2E8F0" stroke-dasharray="6 6" stroke-width="1.5"/>
+    <!-- Area under rising graph -->
+    <path d="M284 396 L354 374 L424 342 L494 318 L560 278 L628 248 L628 402 L284 402 Z" fill="#F97316" opacity="0.14"/>
+    <!-- Rising Line -->
+    <path d="M284 396 L354 374 L424 342 L494 318 L560 278 L628 248" stroke="#EA580C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="354" cy="374" r="6" fill="#FFFFFF" stroke="#EA580C" stroke-width="3.5"/>
+    <circle cx="424" cy="342" r="6" fill="#FFFFFF" stroke="#EA580C" stroke-width="3.5"/>
+    <circle cx="494" cy="318" r="6" fill="#FFFFFF" stroke="#EA580C" stroke-width="3.5"/>
+    <circle cx="560" cy="278" r="6" fill="#FFFFFF" stroke="#EA580C" stroke-width="3.5"/>
+    <circle cx="628" cy="248" r="9" fill="#EA580C" stroke="#FFFFFF" stroke-width="4"/>
+
+    <!-- Core Web Vitals Mini Bars -->
+    <rect x="256" y="454" width="608" height="102" rx="20" fill="#FFFDF9" stroke="#FED7AA"/>
+    <g transform="translate(288,480)">
+      <rect width="160" height="50" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <circle cx="28" cy="25" r="14" fill="#D1FAE5"/>
+      <path d="M22 25L26 29L34 21" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="52" y="16" width="84" height="8" rx="4" fill="#1E293B"/>
+      <rect x="52" y="30" width="54" height="7" rx="3.5" fill="#10B981"/>
+    </g>
+    <g transform="translate(476,480)">
+      <rect width="160" height="50" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <circle cx="28" cy="25" r="14" fill="#D1FAE5"/>
+      <path d="M22 25L26 29L34 21" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="52" y="16" width="76" height="8" rx="4" fill="#1E293B"/>
+      <rect x="52" y="30" width="62" height="7" rx="3.5" fill="#10B981"/>
+    </g>
+    <g transform="translate(664,480)">
+      <rect width="168" height="50" rx="14" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <circle cx="28" cy="25" r="14" fill="#FFEDD5"/>
+      <path d="M22 25L26 29L34 21" stroke="#EA580C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="52" y="16" width="88" height="8" rx="4" fill="#1E293B"/>
+      <rect x="52" y="30" width="48" height="7" rx="3.5" fill="#F97316"/>
+    </g>
+
+    <!-- JSON-LD Structured Code Block inside Browser -->
+    <rect x="680" y="220" width="184" height="210" rx="20" fill="#18181B"/>
+    <circle cx="708" cy="248" r="5" fill="#F97316"/>
+    <circle cx="726" cy="248" r="5" fill="#14B8A6"/>
+    <rect x="706" y="276" width="90" height="8" rx="4" fill="#FB923C"/>
+    <rect x="720" y="298" width="110" height="8" rx="4" fill="#5EEAD4"/>
+    <rect x="720" y="320" width="82" height="8" rx="4" fill="#E4E4E7"/>
+    <rect x="720" y="342" width="118" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="720" y="364" width="96" height="8" rx="4" fill="#FB923C"/>
+    <rect x="706" y="386" width="54" height="8" rx="4" fill="#5EEAD4"/>
+  </g>
+
+  <!-- Floating Lighthouse Speedometer Card -->
+  <g filter="url(#shadowSoft)" transform="translate(830, 88)">
+    <rect width="260" height="210" rx="26" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="2"/>
+    <circle cx="130" cy="108" r="64" fill="none" stroke="#E2E8F0" stroke-width="14"/>
+    <path d="M130 44 A64 64 0 1 1 70 130" fill="none" stroke="url(#tealGrad)" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="130" cy="108" r="44" fill="#F0FDFA"/>
+    <path d="M130 108 L158 76" stroke="#0F766E" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="130" cy="108" r="8" fill="#0F766E"/>
+    <rect x="72" y="182" width="116" height="10" rx="5" fill="#CBD5E1"/>
+  </g>
+
+  <!-- Floating Search Magnifier Badge -->
+  <g filter="url(#shadowMini)" transform="translate(115, 210)">
+    <rect width="160" height="160" rx="34" fill="url(#orangeCard)"/>
+    <circle cx="72" cy="70" r="32" fill="none" stroke="#FFFFFF" stroke-width="10"/>
+    <path d="M96 94 L120 118" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+    <path d="M58 70L68 80L86 60" stroke="#FEF3C7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Floating Sitemap Node Card -->
+  <g filter="url(#shadowSoft)" transform="translate(888, 396)">
+    <rect width="248" height="176" rx="26" fill="#18181B"/>
+    <circle cx="124" cy="48" r="16" fill="#F97316"/>
+    <path d="M124 64V94M64 94H184M64 94V116M124 94V116M184 94V116" stroke="#52525B" stroke-width="4" stroke-linecap="round"/>
+    <rect x="40" y="116" width="48" height="28" rx="10" fill="#14B8A6"/>
+    <rect x="100" y="116" width="48" height="28" rx="10" fill="#F59E0B"/>
+    <rect x="160" y="116" width="48" height="28" rx="10" fill="#38BDF8"/>
+  </g>
+</svg>

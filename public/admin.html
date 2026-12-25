@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — AM Artisan Meals</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    (function(){
+      try { if (localStorage.getItem('am_theme') === 'dark') document.documentElement.classList.add('dark'); } catch(e){}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/output.css">
+</head>
+<body class="bg-stone-50 text-zinc-900 dark:bg-obsidian dark:text-zinc-100 transition-colors duration-300 antialiased min-h-screen">
+
+  <!-- Admin Login Gate (shown until authenticated as admin) -->
+  <div id="adminLoginGate" class="hidden min-h-screen flex items-center justify-center p-4">
+    <div class="w-full max-w-md card-surface p-7 sm:p-8 shadow-2xl animate-pop-in">
+      <div class="flex items-center justify-between mb-6">
+        <div class="flex items-center gap-3">
+          <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow-lg shadow-orange-500/20">
+            <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none"><path d="M11 33.5L17.8 14.5H21L24 24.3L27 14.5H30.2L37 33.5H32.8L28.6 20.8L25.5 30.6H22.5L19.4 20.8L15.2 33.5H11Z" fill="#FFF"/><circle cx="24" cy="10.2" r="2.4" fill="#FEF3C7"/></svg>
+          </span>
+          <div>
+            <h1 class="font-display text-xl font-bold leading-tight">AM Admin Portal</h1>
+            <p class="text-xs text-stone-500 dark:text-zinc-400">Authorized kitchen control panel</p>
+          </div>
+        </div>
+        <button id="gateThemeToggle" data-theme-toggle type="button" aria-label="Toggle theme" class="p-2 rounded-xl border border-stone-200 dark:border-zinc-700">
+          <svg class="w-4 h-4 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+      </div>
+
+      <form id="adminLoginForm" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold mb-1.5 text-stone-600 dark:text-zinc-300">Admin Email</label>
+          <input type="email" name="email" required value="admin@gmail.com" class="input-field">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold mb-1.5 text-stone-600 dark:text-zinc-300">Password</label>
+          <input type="password" name="password" required placeholder="Enter admin password" class="input-field">
+        </div>
+        <p id="adminLoginErr" class="hidden text-xs font-semibold text-red-600 dark:text-red-400"></p>
+        <button type="submit" class="btn-primary w-full !py-3">Sign In to Admin Dashboard</button>
+      </form>
+      <div class="mt-5 pt-4 border-t border-stone-100 dark:border-zinc-800 text-center">
+        <a href="/" class="text-xs font-semibold text-stone-500 hover:text-orange-600">← Back to Storefront</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Workspace -->
+  <div id="adminApp" class="hidden min-h-screen flex flex-col">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-40 border-b border-stone-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+        <a href="/admin" class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow">
+            <svg class="w-5 h-5" viewBox="0 0 48 48" fill="none"><path d="M11 33.5L17.8 14.5H21L24 24.3L27 14.5H30.2L37 33.5H32.8L28.6 20.8L25.5 30.6H22.5L19.4 20.8L15.2 33.5H11Z" fill="#FFF"/><circle cx="24" cy="10.2" r="2.4" fill="#FEF3C7"/></svg>
+          </span>
+          <div class="leading-tight">
+            <span class="font-display font-bold text-lg">AM Admin</span>
+            <span class="hidden sm:inline ml-2 px-2 py-0.5 rounded-md bg-orange-100 dark:bg-orange-500/15 text-orange-700 dark:text-orange-300 text-[10px] font-extrabold uppercase">Control Panel</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="/" class="btn-secondary !py-1.5 !px-3 !text-xs">View Storefront</a>
+          <button id="themeToggle" type="button" aria-label="Toggle theme" class="p-2 rounded-xl border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+            <svg class="w-4 h-4 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+            <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          </button>
+          <button id="adminLogoutBtn" type="button" class="text-xs font-bold text-red-600 dark:text-red-400 px-3 py-2 rounded-xl hover:bg-red-50 dark:hover:bg-red-500/10 transition-colors">Sign Out</button>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar border-t border-stone-100 dark:border-zinc-800/80 py-2">
+        <button data-tab="overview" class="admin-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">Overview</button>
+        <button data-tab="orders" class="admin-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">Orders</button>
+        <button data-tab="place-order" class="admin-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">+ Place Order</button>
+        <button data-tab="categories" class="admin-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">Categories</button>
+        <button data-tab="items" class="admin-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">Menu Items</button>
+        <button data-tab="discounts" class="admin-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">Discounts</button>
+        <button data-tab="customers" class="admin-tab shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">Customers</button>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-7 space-y-6">
+      <!-- OVERVIEW TAB -->
+      <section id="tab-overview" class="admin-panel space-y-6">
+        <div id="kpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+        <div class="card-surface p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display text-xl font-bold">Recent Orders</h2>
+            <button type="button" onclick="window.switchAdminTab('orders')" class="text-xs font-bold text-orange-600 hover:underline">View All →</button>
+          </div>
+          <div id="recentOrdersTable" class="overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- ORDERS TAB -->
+      <section id="tab-orders" class="admin-panel hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="font-display text-2xl font-bold">Manage Orders</h2>
+            <p class="text-sm text-stone-500 dark:text-zinc-400">View every online and admin-placed order and update fulfillment status.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select id="adminOrderStatusFilter" class="input-field !w-auto font-semibold">
+              <option value="all">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Preparing">Preparing</option>
+              <option value="Out for Delivery">Out for Delivery</option>
+              <option value="Delivered">Delivered</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <button type="button" onclick="window.switchAdminTab('place-order')" class="btn-primary !py-2.5">+ Place Order</button>
+          </div>
+        </div>
+        <div id="adminOrdersList" class="space-y-4"></div>
+      </section>
+
+      <!-- PLACE ORDER TAB -->
+      <section id="tab-place-order" class="admin-panel hidden">
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 card-surface p-5 sm:p-6 space-y-4">
+            <div>
+              <h2 class="font-display text-2xl font-bold">Place Order (Admin POS)</h2>
+              <p class="text-sm text-stone-500 dark:text-zinc-400">Create a phone, walk-in, or VIP customer order directly into SQLite.</p>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Auto-fill from Existing Customer (optional)</label>
+              <select id="posCustomerSelect" class="input-field">
+                <option value="">-- Enter new / walk-in customer --</option>
+              </select>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Customer Name *</label>
+                <input id="posName" required placeholder="Rohan Verma" class="input-field">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Contact (max 10 digits) *</label>
+                <input id="posContact" type="tel" maxlength="10" inputmode="numeric" required placeholder="9876543210" class="input-field">
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3.5">
+              <div>
+                <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Email (optional)</label>
+                <input id="posEmail" type="email" placeholder="customer@example.com" class="input-field">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Payment Method</label>
+                <select id="posPayment" class="input-field">
+                  <option value="Cash">Cash</option>
+                  <option value="UPI">UPI</option>
+                  <option value="Card">Card</option>
+                  <option value="COD">COD</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Delivery Address *</label>
+              <input id="posAddress" required placeholder="Table 4 / Street Address" class="input-field">
+            </div>
+
+            <div>
+              <h3 class="font-display font-bold text-base mb-2.5">Select Menu Items</h3>
+              <div id="posItemsPicker" class="grid sm:grid-cols-2 gap-2.5 max-h-80 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 card-surface p-5 sm:p-6 space-y-4 sticky top-36">
+            <h3 class="font-display text-xl font-bold">Order Summary</h3>
+            <div id="posCartList" class="space-y-2 text-sm min-h-[80px]"></div>
+
+            <div class="grid grid-cols-2 gap-3 pt-2 border-t border-stone-100 dark:border-zinc-800">
+              <div>
+                <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Coupon Code</label>
+                <input id="posCoupon" placeholder="AMWELCOME20" class="input-field uppercase">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Initial Status</label>
+                <select id="posStatus" class="input-field">
+                  <option value="Preparing">Preparing</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Out for Delivery">Out for Delivery</option>
+                  <option value="Delivered">Delivered</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Order Notes</label>
+              <input id="posNotes" placeholder="Walk-in order, extra cutlery..." class="input-field">
+            </div>
+            <div class="rounded-2xl bg-stone-50 dark:bg-zinc-800/70 p-4 flex items-center justify-between">
+              <span class="text-sm font-semibold text-stone-600 dark:text-zinc-300">Est. Subtotal</span>
+              <span id="posSubtotal" class="font-display text-2xl font-bold">₹0</span>
+            </div>
+            <button type="button" id="posSubmitBtn" class="btn-primary w-full !py-3.5">Submit Admin Order</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORIES TAB -->
+      <section id="tab-categories" class="admin-panel hidden grid lg:grid-cols-12 gap-6 items-start">
+        <form id="categoryForm" class="lg:col-span-4 card-surface p-5 sm:p-6 space-y-4">
+          <h2 class="font-display text-xl font-bold">Add Category</h2>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Category Name *</label>
+            <input name="name" required placeholder="e.g. Wood-Fired Wraps" class="input-field">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Description</label>
+            <textarea name="description" rows="2" placeholder="Short appetizing summary..." class="input-field resize-none"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Image Preset</label>
+              <select name="image_url" class="input-field">
+                <option value="/images/dish-pizza.jpg">Pizza</option>
+                <option value="/images/dish-burger.jpg">Burger</option>
+                <option value="/images/dish-biryani.jpg">Biryani</option>
+                <option value="/images/dish-pasta.jpg">Pasta</option>
+                <option value="/images/dish-dessert.jpg">Dessert</option>
+                <option value="/images/dish-beverage.jpg">Beverage</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Sort Order</label>
+              <input name="sort_order" type="number" value="10" class="input-field">
+            </div>
+          </div>
+          <button type="submit" class="btn-primary w-full">+ Add Category</button>
+        </form>
+
+        <div class="lg:col-span-8 card-surface p-5 sm:p-6">
+          <h2 class="font-display text-xl font-bold mb-4">All Categories</h2>
+          <div id="categoriesList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- ITEMS TAB -->
+      <section id="tab-items" class="admin-panel hidden grid lg:grid-cols-12 gap-6 items-start">
+        <form id="itemForm" class="lg:col-span-4 card-surface p-5 sm:p-6 space-y-3.5">
+          <h2 class="font-display text-xl font-bold">Add Menu Item</h2>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Category *</label>
+            <select name="category_id" id="itemCategorySelect" required class="input-field"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Dish Name *</label>
+            <input name="name" required placeholder="Spicy Peri-Peri Fries" class="input-field">
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Price (₹) *</label>
+              <input name="price" type="number" min="0" step="0.01" required placeholder="199" class="input-field">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">MRP / Original (₹)</label>
+              <input name="original_price" type="number" min="0" step="0.01" placeholder="249" class="input-field">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Description</label>
+            <textarea name="description" rows="2" placeholder="Describe ingredients &amp; flavor..." class="input-field resize-none"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Image Path / URL</label>
+              <select name="image_url" class="input-field">
+                <option value="/images/dish-pizza.jpg">Pizza Photo</option>
+                <option value="/images/dish-burger.jpg">Burger Photo</option>
+                <option value="/images/dish-biryani.jpg">Biryani Photo</option>
+                <option value="/images/dish-pasta.jpg">Pasta Photo</option>
+                <option value="/images/dish-dessert.jpg">Dessert Photo</option>
+                <option value="/images/dish-beverage.jpg">Beverage Photo</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Prep Time (min)</label>
+              <input name="prep_time" type="number" min="5" value="18" class="input-field">
+            </div>
+          </div>
+          <div class="flex items-center gap-5 text-xs font-semibold pt-1">
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="is_veg" checked class="accent-emerald-600 w-4 h-4"> Vegetarian</label>
+            <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" name="is_featured" class="accent-orange-600 w-4 h-4"> Featured</label>
+          </div>
+          <button type="submit" class="btn-primary w-full">+ Add Item &amp; Price</button>
+        </form>
+
+        <div class="lg:col-span-8 card-surface p-5 sm:p-6">
+          <h2 class="font-display text-xl font-bold mb-4">Menu Items &amp; Pricing</h2>
+          <div id="itemsList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- DISCOUNTS TAB -->
+      <section id="tab-discounts" class="admin-panel hidden grid lg:grid-cols-12 gap-6 items-start">
+        <form id="discountForm" class="lg:col-span-4 card-surface p-5 sm:p-6 space-y-3.5">
+          <h2 class="font-display text-xl font-bold">Add Discount Coupon</h2>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Code *</label>
+              <input name="code" required placeholder="SAVE25" class="input-field uppercase font-bold">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Type</label>
+              <select name="discount_type" class="input-field">
+                <option value="percent">Percent (%)</option>
+                <option value="flat">Flat (₹)</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Title *</label>
+            <input name="title" required placeholder="25% Off Dinner Combos" class="input-field">
+          </div>
+          <div class="grid grid-cols-3 gap-2.5">
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Value *</label>
+              <input name="discount_value" type="number" min="1" step="0.01" required placeholder="25" class="input-field">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Min Order</label>
+              <input name="min_order" type="number" min="0" value="299" class="input-field">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Max Cap</label>
+              <input name="max_discount" type="number" min="0" placeholder="150" class="input-field">
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Expiry Date</label>
+            <input name="expires_at" type="date" class="input-field">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold mb-1 text-stone-600 dark:text-zinc-300">Description</label>
+            <input name="description" placeholder="Short promo note shown on storefront" class="input-field">
+          </div>
+          <button type="submit" class="btn-primary w-full">+ Create Discount</button>
+        </form>
+
+        <div class="lg:col-span-8 card-surface p-5 sm:p-6">
+          <h2 class="font-display text-xl font-bold mb-4">Active &amp; Past Discounts</h2>
+          <div id="discountsList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- CUSTOMERS TAB -->
+      <section id="tab-customers" class="admin-panel hidden card-surface p-5 sm:p-6">
+        <h2 class="font-display text-xl font-bold mb-4">Registered Users</h2>
+        <div id="customersTable" class="overflow-x-auto"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/js/theme.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

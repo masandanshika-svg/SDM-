@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders &amp; Live Tracking — AM Artisan Meals</title>
+  <meta name="description" content="Track your AM Artisan Meals online food orders in real time from kitchen preparation to doorstep delivery.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    (function(){
+      try { if (localStorage.getItem('am_theme') === 'dark') document.documentElement.classList.add('dark'); } catch(e){}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/output.css">
+</head>
+<body class="bg-cream text-zinc-900 dark:bg-obsidian dark:text-zinc-100 transition-colors duration-300 antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 border-b border-stone-200/80 dark:border-zinc-800/80 bg-cream/90 dark:bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 group">
+        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow-md shadow-orange-500/20">
+          <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none"><path d="M11 33.5L17.8 14.5H21L24 24.3L27 14.5H30.2L37 33.5H32.8L28.6 20.8L25.5 30.6H22.5L19.4 20.8L15.2 33.5H11Z" fill="#FFF"/><circle cx="24" cy="10.2" r="2.4" fill="#FEF3C7"/></svg>
+        </span>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-lg">AM</div>
+          <div class="text-[9px] font-bold tracking-[0.16em] text-orange-600 dark:text-orange-400">MY ORDERS</div>
+        </div>
+      </a>
+      <div class="flex items-center gap-3">
+        <a href="/" class="text-sm font-semibold text-stone-600 hover:text-orange-600 dark:text-zinc-300">Menu</a>
+        <a href="/blogs" class="hidden sm:inline text-sm font-semibold text-stone-600 hover:text-orange-600 dark:text-zinc-300">Blogs</a>
+        <button id="themeToggle" type="button" aria-label="Toggle theme" class="p-2 rounded-xl border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+          <svg class="w-4 h-4 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+        <div id="authHeaderSlot"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold tracking-tight">My Orders</h1>
+        <p class="text-sm text-stone-500 dark:text-zinc-400 mt-1">Track kitchen status, view receipts, or cancel pending orders.</p>
+      </div>
+      <a href="/#menu" class="btn-primary shrink-0">+ Order More Food</a>
+    </div>
+
+    <div id="ordersContent" class="space-y-5">
+      <div class="h-44 rounded-2xl skeleton"></div>
+      <div class="h-44 rounded-2xl skeleton"></div>
+    </div>
+  </main>
+
+  <footer class="border-t border-stone-200 dark:border-zinc-800 py-6 text-center text-xs text-stone-500">
+    © 2026 AM Artisan Meals
+  </footer>
+
+  <script src="/js/theme.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    const STEPS = ['Pending', 'Preparing', 'Out for Delivery', 'Delivered'];
+
+    function renderStepper(status) {
+      if (status === 'Cancelled') {
+        return `<div class="rounded-xl bg-red-50 dark:bg-red-500/10 text-red-700 dark:text-red-300 text-xs font-bold px-4 py-2.5">This order was cancelled.</div>`;
+      }
+      const activeIdx = STEPS.indexOf(status);
+      return `
+        <div class="grid grid-cols-4 gap-2 pt-3">
+          ${STEPS.map((s, idx) => {
+            const done = idx <= activeIdx;
+            return `
+              <div class="text-center">
+                <div class="h-1.5 rounded-full mb-1.5 transition-all duration-500 ${done ? 'bg-orange-600' : 'bg-stone-200 dark:bg-zinc-800'}"></div>
+                <span class="text-[10px] sm:text-xs font-bold ${done ? 'text-orange-600 dark:text-orange-400' : 'text-stone-400 dark:text-zinc-500'}">${s}</span>
+              </div>`;
+          }).join('')}
+        </div>`;
+    }
+
+    async function loadMyOrders() {
+      const container = document.getElementById('ordersContent');
+      const user = AMAuth.getUser();
+      if (!user) {
+        container.innerHTML = `
+          <div class="card-surface p-12 text-center">
+            <div class="text-4xl mb-3">🔐</div>
+            <h2 class="font-display text-xl font-bold">Sign in to view your orders</h2>
+            <p class="text-sm text-stone-500 dark:text-zinc-400 mt-1 mb-5">Track live status and view your complete order history.</p>
+            <button type="button" onclick="AMAuth.openModal('login')" class="btn-primary">Sign In / Create Account</button>
+          </div>`;
+        return;
+      }
+
+      try {
+        const data = await AM.api('/api/orders/my');
+        const orders = data.orders || [];
+        if (!orders.length) {
+          container.innerHTML = `
+            <div class="card-surface p-12 text-center">
+              <div class="text-4xl mb-3">🍕</div>
+              <h2 class="font-display text-xl font-bold">No orders yet</h2>
+              <p class="text-sm text-stone-500 dark:text-zinc-400 mt-1 mb-5">Your first delicious meal is just a few taps away!</p>
+              <a href="/#menu" class="btn-primary">Explore Menu</a>
+            </div>`;
+          return;
+        }
+        container.innerHTML = orders.map((o) => `
+          <article class="card-surface p-5 sm:p-6 animate-fade-up">
+            <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-stone-100 dark:border-zinc-800">
+              <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                  <h2 class="font-display text-lg font-bold">${AM.esc(o.order_code)}</h2>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${AM.statusBadgeClass(o.status)}">${AM.esc(o.status)}</span>
+                </div>
+                <p class="text-xs text-stone-500 dark:text-zinc-400 mt-1">${AM.formatDate(o.created_at)} · ${AM.esc(o.payment_method)}</p>
+              </div>
+              <div class="text-right">
+                <p class="font-display text-xl font-bold">${AM.formatINR(o.total_amount)}</p>
+                ${o.discount_amount > 0 ? `<p class="text-xs font-semibold text-emerald-600 dark:text-emerald-400">Saved ${AM.formatINR(o.discount_amount)} (${AM.esc(o.discount_code)})</p>` : ''}
+              </div>
+            </div>
+
+            <div class="py-4 space-y-1.5 text-sm">
+              ${(o.items || []).map((i) => `
+                <div class="flex justify-between gap-4">
+                  <span class="text-stone-700 dark:text-zinc-300">${i.quantity}× ${AM.esc(i.item_name)}</span>
+                  <span class="font-semibold">${AM.formatINR(i.line_total)}</span>
+                </div>`).join('')}
+            </div>
+
+            ${renderStepper(o.status)}
+
+            <div class="mt-4 pt-3 border-t border-stone-100 dark:border-zinc-800 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-500 dark:text-zinc-400">
+              <span>Deliver to: <strong class="text-zinc-700 dark:text-zinc-200">${AM.esc(o.delivery_address)}</strong></span>
+              ${o.status === 'Pending' ? `<button type="button" data-cancel="${o.id}" class="text-red-600 dark:text-red-400 font-bold hover:underline">Cancel Order</button>` : ''}
+            </div>
+          </article>`).join('');
+
+        container.querySelectorAll('[data-cancel]').forEach((btn) => {
+          btn.addEventListener('click', async () => {
+            if (!confirm('Cancel this pending order?')) return;
+            try {
+              const res = await AM.api(`/api/orders/${btn.dataset.cancel}/cancel`, { method: 'PATCH' });
+              AM.toast(res.message, 'info');
+              loadMyOrders();
+            } catch (e) {
+              AM.toast(e.message, 'error');
+            }
+          });
+        });
+      } catch (e) {
+        container.innerHTML = `<div class="card-surface p-8 text-sm text-red-600">${AM.esc(e.message)}</div>`;
+      }
+    }
+
+    AMAuth.onChange(loadMyOrders);
+    AMAuth.refresh();
+  </script>
+</body>
+</html>

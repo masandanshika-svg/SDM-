@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technical Blogs — Node.js, SQLite, SEO &amp; Tailwind UI | AM Artisan Meals</title>
+  <meta name="description" content="Explore AM Artisan Meals technical engineering blogs covering Node.js + SQLite food ordering architecture, Google &amp; Bing technical SEO playbooks, and mobile-first Tailwind CSS dark/light UI systems.">
+  <meta name="keywords" content="food ordering tech blog, nodejs sqlite tutorial, technical seo google bing, tailwind css dark mode toggle, render deployment guide, AM engineering blog">
+  <meta name="robots" content="index, follow">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AM Artisan Meals">
+  <meta property="og:title" content="AM Engineering &amp; SEO Technical Blogs">
+  <meta property="og:description" content="Deep-dive technical guides on building, designing, and ranking modern food ordering platforms on Google and Bing.">
+  <meta property="og:image" content="/images/blog-architecture.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <script>
+    (function(){
+      try { if (localStorage.getItem('am_theme') === 'dark') document.documentElement.classList.add('dark'); } catch(e){}
+    })();
+  </script>
+  <link rel="stylesheet" href="/css/output.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Blog",
+      "name": "AM Engineering & SEO Technical Blog",
+      "description": "Technical articles covering Node.js, SQLite, Technical SEO, Core Web Vitals, and Tailwind CSS UI/UX systems."
+    }
+  </script>
+</head>
+<body class="bg-cream text-zinc-900 dark:bg-obsidian dark:text-zinc-100 transition-colors duration-300 antialiased min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 border-b border-stone-200/80 dark:border-zinc-800/80 bg-cream/90 dark:bg-obsidian/90 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-2.5 group">
+        <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center shadow-md shadow-orange-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6" viewBox="0 0 48 48" fill="none"><path d="M11 33.5L17.8 14.5H21L24 24.3L27 14.5H30.2L37 33.5H32.8L28.6 20.8L25.5 30.6H22.5L19.4 20.8L15.2 33.5H11Z" fill="#FFF"/><circle cx="24" cy="10.2" r="2.4" fill="#FEF3C7"/></svg>
+        </span>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-lg">AM</div>
+          <div class="text-[9px] font-bold tracking-[0.16em] text-orange-600 dark:text-orange-400">TECH BLOG</div>
+        </div>
+      </a>
+      <nav class="flex items-center gap-3 sm:gap-5 text-sm font-semibold">
+        <a href="/" class="text-stone-600 hover:text-orange-600 dark:text-zinc-300">Order Food</a>
+        <a href="/blogs" class="text-orange-600 dark:text-orange-400">Blogs</a>
+        <a href="/orders" class="hidden sm:inline text-stone-600 hover:text-orange-600 dark:text-zinc-300">Orders</a>
+        <button id="themeToggle" type="button" aria-label="Toggle light and dark theme" class="p-2 rounded-xl border border-stone-200 dark:border-zinc-700 bg-white dark:bg-zinc-900">
+          <svg class="w-4 h-4 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
+    <section class="max-w-3xl animate-fade-up">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-500/15 text-orange-700 dark:text-orange-300 text-xs font-bold uppercase tracking-wider">Engineering &amp; Growth</span>
+      <h1 class="mt-4 font-display text-4xl sm:text-5xl font-bold tracking-tight leading-tight">Technical Blogs</h1>
+      <p class="mt-4 text-base sm:text-lg text-stone-600 dark:text-zinc-300 leading-relaxed">
+        Deep-dive articles on how AM Artisan Meals is engineered—covering <strong>Node.js &amp; SQLite backends</strong>, <strong>technical SEO for Google &amp; Bing</strong>, and <strong>mobile-first Tailwind CSS design systems</strong>.
+      </p>
+    </section>
+
+    <div id="blogFilterTabs" class="mt-8 flex items-center gap-2 flex-wrap"></div>
+
+    <section id="blogsGrid" class="mt-8 grid md:grid-cols-3 gap-7">
+      <div class="h-96 rounded-3xl skeleton"></div>
+      <div class="h-96 rounded-3xl skeleton"></div>
+      <div class="h-96 rounded-3xl skeleton"></div>
+    </section>
+
+    <section class="mt-16 rounded-3xl border border-stone-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div>
+        <h2 class="font-display text-2xl font-bold">Ready to taste what we built?</h2>
+        <p class="mt-1 text-sm sm:text-base text-stone-600 dark:text-zinc-400">Browse fresh wood-fired pizzas, biryani, burgers, pasta &amp; desserts with instant online ordering.</p>
+      </div>
+      <a href="/#menu" class="btn-primary !px-6 !py-3.5 shrink-0">Explore Menu →</a>
+    </section>
+  </main>
+
+  <footer class="border-t border-stone-200 dark:border-zinc-800 py-8 text-center text-xs sm:text-sm text-stone-500 dark:text-zinc-400">
+    © 2026 AM Artisan Meals · <a href="/sitemap.xml" class="hover:text-orange-600 underline">XML Sitemap</a> · <a href="/robots.txt" class="hover:text-orange-600 underline">Robots.txt</a>
+  </footer>
+
+  <script src="/js/theme.js"></script>
+  <script src="/js/api.js"></script>
+  <script>
+    let allBlogs = [];
+    let activeCat = 'all';
+
+    function renderFilters() {
+      const cats = ['all', ...new Set(allBlogs.map((b) => b.category))];
+      const el = document.getElementById('blogFilterTabs');
+      el.innerHTML = cats.map((c) => {
+        const active = c === activeCat;
+        return `<button type="button" data-bcat="${AM.esc(c)}" class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold border transition-all ${
+          active
+            ? 'bg-orange-600 text-white border-orange-600 shadow'
+            : 'bg-white dark:bg-zinc-900 border-stone-200 dark:border-zinc-800 text-stone-700 dark:text-zinc-300 hover:border-orange-400'
+        }">${c === 'all' ? 'All Articles' : AM.esc(c)}</button>`;
+      }).join('');
+      el.querySelectorAll('[data-bcat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeCat = btn.dataset.bcat;
+          renderFilters();
+          renderBlogs();
+        });
+      });
+    }
+
+    function renderBlogs() {
+      const filtered = activeCat === 'all' ? allBlogs : allBlogs.filter((b) => b.category === activeCat);
+      const grid = document.getElementById('blogsGrid');
+      grid.innerHTML = filtered.map((b, idx) => `
+        <article class="group card-surface overflow-hidden flex flex-col hover:shadow-2xl hover:-translate-y-1.5 transition-all duration-300 animate-fade-up" style="animation-delay:${idx * 70}ms;">
+          <a href="/blogs/${AM.esc(b.slug)}" class="block aspect-video overflow-hidden bg-stone-100 dark:bg-zinc-800">
+            <img src="${AM.esc(b.cover_image)}" alt="${AM.esc(b.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </a>
+          <div class="p-6 flex-1 flex flex-col">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span class="text-orange-600 dark:text-orange-400 uppercase tracking-wider">${AM.esc(b.category)}</span>
+              <span class="text-stone-400 dark:text-zinc-500">${AM.esc(b.read_time)}</span>
+            </div>
+            <h2 class="mt-2.5 font-display text-xl font-bold text-zinc-900 dark:text-white leading-snug group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+              <a href="/blogs/${AM.esc(b.slug)}">${AM.esc(b.title)}</a>
+            </h2>
+            <p class="mt-2.5 text-sm text-stone-600 dark:text-zinc-400 leading-relaxed flex-1">${AM.esc(b.excerpt)}</p>
+            <div class="mt-5 pt-4 border-t border-stone-100 dark:border-zinc-800 flex items-center justify-between text-xs">
+              <span class="text-stone-500 dark:text-zinc-400 font-medium">${AM.esc(b.author)}</span>
+              <a href="/blogs/${AM.esc(b.slug)}" class="font-bold text-orange-600 dark:text-orange-400 hover:underline">Read Article →</a>
+            </div>
+          </div>
+        </article>`).join('');
+    }
+
+    AM.api('/api/blogs').then((d) => {
+      allBlogs = d.blogs || [];
+      renderFilters();
+      renderBlogs();
+    });
+  </script>
+</body>
+</html>
