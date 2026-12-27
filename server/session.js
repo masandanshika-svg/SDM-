@@ -5,6 +5,11 @@ const MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
 // Use SESSION_SECRET from env so all serverless instances verify the same cookies.
 // Falls back to a deterministic-per-process random secret only for local dev.
+if (process.env.VERCEL && !process.env.SESSION_SECRET) {
+  console.warn(
+    '[AM] SESSION_SECRET is not set on Vercel. Login cookies will break across serverless instances/cold starts — add SESSION_SECRET in Vercel Project Settings -> Environment Variables.'
+  );
+}
 const SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
 
 function parseCookies(header) {

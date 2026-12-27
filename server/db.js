@@ -1,6 +1,6 @@
 const fs = require('fs');
 const path = require('path');
-const initSqlJs = require('sql.js');
+const initSqlJs = require('sql.js/dist/sql-wasm-inline.js');
 
 const DEFAULT_DB_PATH = process.env.VERCEL
   ? path.join('/tmp', 'am.sqlite')
@@ -158,10 +158,7 @@ async function initDB() {
 
   initPromise = (async () => {
     if (!SQL) {
-      const sqlDistDir = path.dirname(require.resolve('sql.js'));
-      SQL = await initSqlJs({
-        locateFile: (file) => path.join(sqlDistDir, file),
-      });
+      SQL = await initSqlJs();
     }
     ensureDir(DB_PATH);
     if (fs.existsSync(DB_PATH)) {

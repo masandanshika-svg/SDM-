@@ -4,7 +4,7 @@
   "cleanUrls": true,
   "functions": {
     "api/index.js": {
-      "includeFiles": "{node_modules/sql.js/dist/**,server/**,public/*.html}"
+      "includeFiles": "public/*.html"
     }
   },
   "rewrites": [
